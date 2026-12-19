@@ -10,7 +10,7 @@
     "versions": [
       {
         "version": "2.0.0.0",
-        "changelog": "- feat: New default design Premiere, illustrated posters that open into a wide screen\n- feat: Redesigned studio catalog with a large picture and the studio intro\n- feat: Full keyboard and remote control, reduced motion support, catalog in 17 languages\n- perf: Nothing runs while a video plays, studios load only when they are near the screen\n- perf: Smaller videos and logos\n- fix: Preload count 0 is respected",
+        "changelog": "- feat: New default design Premiere, illustrated posters that open into a wide screen\n- feat: Redesigned studio catalog with a large picture and the studio intro\n- feat: Full keyboard and remote control, reduced motion support, catalog in 17 languages\n- perf: Nothing runs while a video plays, studios load only when they are near the screen\n- feat: Studio intros in 1080p, studio pictures in up to 1440p, library artwork sized for the screen\n- fix: Preload count 0 is respected",
         "targetAbi": "10.11.0.0",
         "sourceUrl": "",
         "checksum": "",

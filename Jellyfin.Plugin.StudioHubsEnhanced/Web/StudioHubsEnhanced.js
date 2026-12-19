@@ -755,10 +755,20 @@
     return studioTitlesCache.get(key);
   }
 
+  /** Pixels to ask Jellyfin for, so a picture is sharp on a 4K screen and light on a small one. In steps, because the server keeps a copy of each size. */
+  function getImageWidth(cssWidth) {
+    return Math.ceil(cssWidth * (window.devicePixelRatio || 1) / 160) * 160;
+  }
+
+  /** The same for a box that a 16:9 picture covers. */
+  function getCoverWidth(box) {
+    return getImageWidth(Math.max(box.offsetWidth, box.offsetHeight * 16 / 9));
+  }
+
   function getBackdropUrl(items, maxWidth) {
     const item = items.find((i) => i.BackdropImageTags?.length);
     return item
-      ? window.ApiClient.getScaledImageUrl(item.Id, { type: "Backdrop", tag: item.BackdropImageTags[0], maxWidth, quality: 85 })
+      ? window.ApiClient.getScaledImageUrl(item.Id, { type: "Backdrop", tag: item.BackdropImageTags[0], maxWidth, quality: 90 })
       : null;
   }
 
@@ -813,7 +823,7 @@
     resolveStudioUrl(studio, config).then((url) => url && card.setAttribute("href", url));
     fetchStudioTitles(studio).then((items) => {
       card.querySelector(".studio-hub-caption").textContent = items.slice(0, 4).map((i) => i.Name).join(", ");
-      const backdrop = wantsBackdrop && getBackdropUrl(items, 800);
+      const backdrop = wantsBackdrop && getBackdropUrl(items, getCoverWidth(card.querySelector(".studio-hub-stage")));
       if (backdrop) setArtwork(card, backdrop);
     });
 
@@ -1212,7 +1222,7 @@
       img.className = "studio-hubs-modal__item-image";
       img.alt = "";
       img.loading = "lazy";
-      img.src = window.ApiClient.getScaledImageUrl(item.Id, { type: "Primary", tag: item.ImageTags.Primary, maxWidth: 300, quality: 90 });
+      img.src = window.ApiClient.getScaledImageUrl(item.Id, { type: "Primary", tag: item.ImageTags.Primary, maxWidth: getImageWidth(185), quality: 90 });
       poster.appendChild(img);
     }
 
@@ -1270,9 +1280,19 @@
       art.onload = () => hero.classList.add("has-art");
       art.src = url;
     };
-    showArt(getStillUrl(studio));
+    const stillUrl = getStillUrl(studio);
+    if (stillUrl) {
+      art.sizes = "(max-width: 767px) 133vw, min(1080px, 92vw)";
+      art.srcset = `${stillUrl} 1280w, ${stillUrl.replace(".webp", "-2k.webp")} 2560w`;
+    }
+    showArt(stillUrl);
     // A title from the library replaces the still as soon as it is known
-    fetchStudioTitles(studio).then((items) => modal.isConnected && showArt(getBackdropUrl(items, 1280)));
+    fetchStudioTitles(studio).then((items) => {
+      const backdrop = modal.isConnected && getBackdropUrl(items, getCoverWidth(hero));
+      if (!backdrop) return;
+      art.removeAttribute("srcset");
+      showArt(backdrop);
+    });
 
     if (videoUrl && !reducedMotion.matches) {
       const video = createVideo(videoUrl, config);

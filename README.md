@@ -65,6 +65,7 @@ The screenshots come from the test page in `test/`, with invented films.
     *   Drag-and-drop upload for custom logos (`.png`, `.webp`, `.svg`, `.jpg`, `.jpeg`) and intro trailers (`.mp4`, `.webm`, `.m4v`, `.mov`).
 *   **Premiere, the default design**: Each studio is a tall illustrated poster. Point at it and it opens sideways into a 16:9 screen, plays the studio intro and names the newest titles you own. The 18 built-in studios have their own picture, studios you add use a backdrop from your library.
 *   **Mouse, touch, keyboard and remote**: Arrow keys, Home and End move along the row, Enter opens a studio, Escape or the back key closes it.
+*   **Sharp on 4K Screens**: Studio intros in 1080p and studio pictures in up to 2560×1440. Artwork from your library is requested at the size your screen can show. The smaller original intros were upscaled with [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN).
 *   **Nothing runs during a film**: No video, timer or page observer of this plugin is active while something plays.
 *   **Reduced motion**: With this system setting on, nothing slides and no intro plays.
 *   **6 more themes & 4 card sizes**:
