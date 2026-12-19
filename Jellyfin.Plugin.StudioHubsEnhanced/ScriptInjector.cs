@@ -196,7 +196,7 @@ public class ScriptInjector
 
             var payload = new JObject
             {
-                ["id"] = "0a9e88af-7bbf-4bcb-bcd1-b943d5c6564c",
+                ["id"] = "61b0880b-7b75-4ffe-9413-42b411fbbeb1",
                 ["fileNamePattern"] = "index.html",
                 ["callbackAssembly"] = GetType().Assembly.FullName,
                 ["callbackClass"] = typeof(TransformationPatches).FullName,
@@ -240,7 +240,7 @@ public class ScriptInjector
                 var pluginInterfaceType = fileTransformationAssembly.GetType("Jellyfin.Plugin.FileTransformation.PluginInterface");
                 if (pluginInterfaceType != null)
                 {
-                    var id = Guid.Parse("0a9e88af-7bbf-4bcb-bcd1-b943d5c6564c");
+                    var id = Guid.Parse("61b0880b-7b75-4ffe-9413-42b411fbbeb1");
                     pluginInterfaceType.GetMethod("RemoveTransformation")?.Invoke(null, new object?[] { id });
                     _logger.LogInformation("[StudioHubsEnhanced] File transformation unregistered successfully.");
                 }

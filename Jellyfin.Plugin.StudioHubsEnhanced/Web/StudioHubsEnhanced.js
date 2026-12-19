@@ -175,7 +175,7 @@
 
     if (window.ApiClient?.getPluginConfiguration) {
       try {
-        const pluginConfig = await window.ApiClient.getPluginConfiguration("0a9e88af-7bbf-4bcb-bcd1-b943d5c6564c");
+        const pluginConfig = await window.ApiClient.getPluginConfiguration("61b0880b-7b75-4ffe-9413-42b411fbbeb1");
         if (pluginConfig) {
           cachedConfig = normalizeConfig(pluginConfig);
           return cachedConfig;
