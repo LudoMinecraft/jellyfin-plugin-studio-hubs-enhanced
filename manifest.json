@@ -1,7 +1,7 @@
 [
   {
-    "guid": "0a9e88af-7bbf-4bcb-bcd1-b943d5c6564c",
-    "name": "Studio Hubs Enhanced",
+    "guid": "61b0880b-7b75-4ffe-9413-42b411fbbeb1",
+    "name": "Studio Hubs Premiere",
     "description": "▶ Studio Hubs brings studios to your home screen. ★ Web UI control: Full studio management with drag-and-drop reordering, custom studio creation, and logo/video uploads. ★ Hover Previews: Video intro trailers on card hover ★ Card Designs: Premiere, illustrated posters that open into a wide screen, plus 6 more themes with customizable sizes. ★ Navigation: Browse via in-app catalog popup modal, native studio library tabs, or list view. ★ Flexible Placement: Language-agnostic home screen placement anywhere you choose with optional title heading toggle. ⚠ Note: Requires the 'file-transformation' plugin if write permissions to the web folder are restricted.",
     "overview": "Interactive Studio Hubs for your home screen with video hover trailers, custom studios, and customizable card designs.",
     "owner": "LudoMinecraft",
@@ -9,28 +9,12 @@
     "imageUrl": "https://raw.githubusercontent.com/LudoMinecraft/jellyfin-plugin-studio-hubs-enhanced/main/logo.png",
     "versions": [
       {
-        "version": "2.0.0.0",
-        "changelog": "- feat: New default design Premiere, illustrated posters that open into a wide screen\n- feat: Redesigned studio catalog with a large picture and the studio intro\n- feat: Full keyboard and remote control, reduced motion support, catalog in 17 languages\n- perf: Nothing runs while a video plays, studios load only when they are near the screen\n- feat: Studio intros in 1080p, studio pictures in up to 1440p, library artwork sized for the screen\n- fix: Preload count 0 is respected",
+        "version": "2.0.1.0",
+        "changelog": "- feat: The fork is now a plugin of its own, Studio Hubs Premiere, so the repository of the original can stay in Jellyfin\n- Uninstall Studio Hubs Enhanced first, the two cannot run together\n\nNew since Studio Hubs Enhanced 1.0.1:\n- feat: New default design Premiere, illustrated posters that open into a wide screen\n- feat: Redesigned studio catalog with a large picture and the studio intro\n- feat: Full keyboard and remote control, reduced motion support, catalog in 17 languages\n- perf: Nothing runs while a video plays, studios load only when they are near the screen\n- feat: Studio intros in 1080p, studio pictures in up to 1440p, library artwork sized for the screen\n- fix: Preload count 0 is respected",
         "targetAbi": "10.11.0.0",
-        "sourceUrl": "https://github.com/LudoMinecraft/jellyfin-plugin-studio-hubs-enhanced/releases/download/v2.0.0.0/Jellyfin.Plugin.StudioHubsEnhanced_v2.0.0.0.zip",
-        "checksum": "75d4b6794eae40b8c8d09f790c353dc5",
-        "timestamp": "2026-12-19T05:03:31Z"
-      },
-      {
-        "version": "1.0.1.0",
-        "changelog": "- fix: Correct GitHub repository URL on the configuration page Help button",
-        "targetAbi": "10.11.0.0",
-        "sourceUrl": "https://github.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced/releases/download/v1.0.1.0/Jellyfin.Plugin.StudioHubsEnhanced_v1.0.1.0.zip",
-        "checksum": "25c718b8a1440ab7f3a9c6d41c17b1c5",
-        "timestamp": "2026-12-17T00:14:38Z"
-      },
-      {
-        "version": "1.0.0.0",
-        "changelog": "Initial release of Studio Hubs Enhanced plugin.",
-        "targetAbi": "10.11.0.0",
-        "sourceUrl": "https://github.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced/releases/download/v1.0.0.0/Jellyfin.Plugin.StudioHubsEnhanced_v1.0.0.0.zip",
-        "checksum": "c10ac3314f699a54a215140167ea743e",
-        "timestamp": "2026-12-16T23:24:27Z"
+        "sourceUrl": "",
+        "checksum": "",
+        "timestamp": ""
       }
     ]
   }

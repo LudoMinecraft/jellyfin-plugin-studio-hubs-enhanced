@@ -1,8 +1,8 @@
-# Jellyfin Studio Hubs Enhanced Plugin
+# Jellyfin Studio Hubs Premiere Plugin
 
-**Studio Hubs Enhanced** is a plugin for Jellyfin that brings studio collection hubs to your Home screen on Jellyfin Web. Hovering over a tile plays an intro trailer inside the card, while clicking opens either an instant in-app catalog modal or Jellyfin's studio library view. Configurable from the Jellyfin plugin admin dashboard.
+**Studio Hubs Premiere** is a plugin for Jellyfin that brings studio collection hubs to your Home screen on Jellyfin Web. Hovering over a tile plays an intro trailer inside the card, while clicking opens either an instant in-app catalog modal or Jellyfin's studio library view. Configurable from the Jellyfin plugin admin dashboard.
 
-This is a fork of [Studio Hubs Enhanced by CodeDevMLH](https://github.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced) with a new design. It keeps the same plugin ID, so it replaces the original: install one or the other.
+This is a fork of [Studio Hubs Enhanced by CodeDevMLH](https://github.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced) with a new design. It has its own plugin ID and name, so both repositories can stay in your Jellyfin. The two plugins cannot run together though: uninstall Studio Hubs Enhanced (or version 2.0.0 of this fork) before you install this one.
 
 Studio Hubs Enhanced is itself a fork and enhancement of the original [StudioHubs by MFerretti27](https://github.com/MFerretti27/StudioHubs), rebuilt with a full Admin Dashboard configuration UI, custom studio uploads, themes, and multi-language support.
 
@@ -19,7 +19,7 @@ Studio Hubs Enhanced is itself a fork and enhancement of the original [StudioHub
 ---
 
 ## Table of Contents
-- [Jellyfin Studio Hubs Enhanced Plugin](#jellyfin-studio-hubs-enhanced-plugin)
+- [Jellyfin Studio Hubs Premiere Plugin](#jellyfin-studio-hubs-premiere-plugin)
   - [Table of Contents](#table-of-contents)
   - [Overview](#overview)
   - [Features](#features)
@@ -95,7 +95,7 @@ This plugin is based on Jellyfin Version `10.11.x` / `12.x`.
     ```
 5.  Click **Save**.
 6.  Go to the **Catalog** tab.
-7.  Find **Studio Hubs Enhanced** (Under **General**) and install it.
+7.  Find **Studio Hubs Premiere** (Under **General**) and install it.
 8.  **Restart your Jellyfin server.**
 9.  **Refresh your browser** (`Ctrl+F5`) to load the new interface elements.
 
@@ -117,13 +117,13 @@ Because this plugin relies on injecting JavaScript and CSS into the web interfac
 
 ## Configuration
 
-Configure the plugin via **Dashboard** > **Plugins** > **Studio Hubs Enhanced**.
+Configure the plugin via **Dashboard** > **Plugins** > **Studio Hubs Premiere**.
 
 > [!NOTE]
 > You must refresh your browser window (`F5` or `Ctrl+R`) after saving changes for them to take effect.
 
 ### General & Placement
-*   **Enable Studio Hubs Enhanced**: Master switch to toggle the plugin on/off.
+*   **Enable Studio Hubs Premiere**: Master switch to toggle the plugin on/off.
 *   **Home Screen Placement**: Choose where to insert the studio row.
 *   **Section Heading & Language**: Hide the section heading completely, set a custom title, or leave empty for auto localization.
 *   **Hover Video & Preload**: Toggle hover trailer playback, mute trailer audio, set the preload count (`0–24`), and optionally randomize studio order.
@@ -168,12 +168,12 @@ If you encounter `Unauthorized access when attempting to inject script into inde
 
 **Option 1: Use File Transformation Plugin (Recommended)**
 
-Studio Hubs Enhanced automatically detects and uses the [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) plugin if it's installed. This eliminates permission issues by transforming content at runtime without modifying files on disk.
+Studio Hubs Premiere automatically detects and uses the [File Transformation](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) plugin if it's installed. This eliminates permission issues by transforming content at runtime without modifying files on disk.
 
 **Installation Steps:**
 1. Install the File Transformation plugin from the Jellyfin plugin catalog.
 2. Restart Jellyfin.
-3. Studio Hubs Enhanced will automatically detect and use it (no configuration needed).
+3. Studio Hubs Premiere will automatically detect and use it (no configuration needed).
 4. Check logs to confirm: Look for `File transformations registered successfully.`
 
 **Benefits:**
@@ -213,12 +213,12 @@ Studio Hubs groups your library using the **Studios** metadata field on each ite
 ## Uninstall
 To cleanly uninstall the plugin and ensure all injected scripts (Direct Injection or File Transformation) are removed from the Jellyfin web interface:
 
-1.  Go to the **Plugin Settings** of Studio Hubs Enhanced.
-2.  Uncheck **Enable Studio Hubs Enhanced**.
+1.  Go to the **Plugin Settings** of Studio Hubs Premiere.
+2.  Uncheck **Enable Studio Hubs Premiere**.
 3.  Click **Save**. This triggers the cleanup of the `index.html` file or unregisters the file transformation.
 4.  Restart Jellyfin to ensure all changes take effect.
 5.  Go to **Dashboard** > **Plugins**.
-6.  Select **Uninstall** from the menu of the Studio Hubs Enhanced plugin.
+6.  Select **Uninstall** from the menu of the Studio Hubs Premiere plugin.
 7.  Restart Jellyfin again.
 
 ## Credits

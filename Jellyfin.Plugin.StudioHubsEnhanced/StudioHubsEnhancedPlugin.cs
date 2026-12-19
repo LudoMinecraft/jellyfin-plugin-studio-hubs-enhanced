@@ -20,11 +20,11 @@ public class StudioHubsEnhancedPlugin : BasePlugin<PluginConfiguration>, IHasWeb
     private readonly ScriptInjector _scriptInjector;
     private readonly ILoggerFactory _loggerFactory;
 
-    public override string Name => "Studio Hubs Enhanced";
+    public override string Name => "Studio Hubs Premiere";
 
-    public override Guid Id => Guid.Parse("0a9e88af-7bbf-4bcb-bcd1-b943d5c6564c");
+    public override Guid Id => Guid.Parse("61b0880b-7b75-4ffe-9413-42b411fbbeb1");
 
-    public override string Description => "Configurable Studio Hubs Enhanced on the Home Screen with hover video previews, multi-language support, custom studios, and multiple card designs.";
+    public override string Description => "Configurable Studio Hubs on the Home Screen with hover video previews, multi-language support, custom studios, and multiple card designs.";
 
     // Gets the current plugin instance.
     public static StudioHubsEnhancedPlugin? Instance { get; private set; }
@@ -91,7 +91,7 @@ public class StudioHubsEnhancedPlugin : BasePlugin<PluginConfiguration>, IHasWeb
             new PluginPageInfo
             {
                 Name = Name,
-                DisplayName = "Studio Hubs Enhanced",
+                DisplayName = "Studio Hubs Premiere",
                 EnableInMainMenu = true,
                 MenuIcon = "movie_filter",
                 EmbeddedResourcePath = string.Format(CultureInfo.InvariantCulture, "{0}.Configuration.configPage.html", GetType().Namespace)
