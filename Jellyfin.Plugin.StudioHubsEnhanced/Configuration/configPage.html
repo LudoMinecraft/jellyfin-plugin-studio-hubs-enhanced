@@ -545,7 +545,13 @@
         opacity: 0.8;
       }
 
-      .theme-disney-plus-preview {
+      .theme-premiere-preview {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.2)),
+          url("../StudioHubsEnhanced/Resources/stills/walt-disney-pictures.webp") center / cover;
+        color: #fff;
+      }
+
+      .theme-classic-preview {
         background: linear-gradient(180deg, #1e2330 0%, #12151f 100%);
         color: #fff;
         border: 2px solid rgba(255, 255, 255, 0.15);
@@ -1105,7 +1111,7 @@
           <div style="display: flex; gap: 0.6em; align-items: center; flex-wrap: wrap;">
             <a is="emby-linkbutton" class="raised raised-mini emby-button"
               style="margin: 0; padding: 0.6em 1em; border-radius: 6px;" target="_blank"
-              href="https://github.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced">
+              href="https://github.com/LudoMinecraft/jellyfin-plugin-studio-hubs-enhanced">
               <i class="md-icon button-icon button-icon-left secondaryText"></i>
               <span>${Help}</span>
             </a>
@@ -1317,10 +1323,19 @@
                 </div>
 
                 <div class="themes-selector-grid">
+                  <!-- Default: Premiere -->
+                  <label class="theme-option">
+                    <input type="radio" name="CardDesign" value="premiere" />
+                    <div class="theme-card-preview theme-premiere-preview">
+                      <div class="preview-badge">Premiere</div>
+                      <div class="preview-desc">Illustrated posters that open into a wide screen</div>
+                    </div>
+                  </label>
+
                   <!-- Theme 1: Cinematic Classic -->
                   <label class="theme-option">
-                    <input type="radio" name="CardDesign" value="disney-plus" />
-                    <div class="theme-card-preview theme-disney-plus-preview">
+                    <input type="radio" name="CardDesign" value="cinematic-classic" />
+                    <div class="theme-card-preview theme-classic-preview">
                       <div class="preview-badge">Cinematic Classic</div>
                       <div class="preview-desc">Dark glossy gradient, smooth zoom, elegant white glow</div>
                     </div>
@@ -1385,22 +1400,22 @@
                 <div class="selectContainer" style="margin-top: 0.8em;">
                   <label class="selectLabel" for="CardSize">Desktop Card Dimensions</label>
                   <select is="emby-select" id="CardSize" name="CardSize" class="emby-select-withcolor">
-                    <option value="compact">Compact (176px &times; 98px)</option>
-                    <option value="standard" selected>Standard (216px &times; 122px)</option>
-                    <option value="large">Large (260px &times; 146px)</option>
+                    <option value="compact">Compact</option>
+                    <option value="standard" selected>Standard</option>
+                    <option value="large">Large</option>
                     <option value="library">Library / Continue Watching (Native Size)</option>
                   </select>
                   <div class="fieldDescription">
-                    Determines the tile dimensions across all studio rows. "Library / Continue Watching" dynamically
-                    matches the exact size of your native home tiles.
+                    Premiere posters also grow with the screen. "Library / Continue Watching" matches the exact size
+                    of your native home tiles, so Premiere posters are wide from the start and do not open.
                   </div>
                 </div>
 
                 <div class="selectContainer" style="margin-top: 1.2em;">
                   <label class="selectLabel" for="MobileCardSize">Mobile Card Dimensions</label>
                   <select is="emby-select" id="MobileCardSize" name="MobileCardSize" class="emby-select-withcolor">
-                    <option value="compact" selected>Small / Compact (130px &times; 74px)</option>
-                    <option value="standard">Medium / Standard (168px &times; 94px)</option>
+                    <option value="compact" selected>Compact</option>
+                    <option value="standard">Standard</option>
                     <option value="library">Library / Continue Watching (Native Size)</option>
                   </select>
                   <div class="fieldDescription">
@@ -1827,12 +1842,12 @@
             }
 
             // Radio theme
-            var design = config.CardDesign || "disney-plus";
+            var design = config.CardDesign || "premiere";
             var radio = page.querySelector('input[name="CardDesign"][value="' + design + '"]');
             if (radio) {
               radio.checked = true;
             } else {
-              var fallbackRadio = page.querySelector('input[name="CardDesign"][value="disney-plus"]');
+              var fallbackRadio = page.querySelector('input[name="CardDesign"][value="premiere"]'); // also for "disney-plus", the default before 2.0
               if (fallbackRadio) fallbackRadio.checked = true;
             }
 
@@ -1864,7 +1879,7 @@
           Dashboard.showLoadingMsg();
 
           var selectedDesignRadio = page.querySelector('input[name="CardDesign"]:checked');
-          var cardDesign = selectedDesignRadio ? selectedDesignRadio.value : "disney-plus";
+          var cardDesign = selectedDesignRadio ? selectedDesignRadio.value : "premiere";
 
           // Deduplicate studios before saving
           var seenSaveIds = {};

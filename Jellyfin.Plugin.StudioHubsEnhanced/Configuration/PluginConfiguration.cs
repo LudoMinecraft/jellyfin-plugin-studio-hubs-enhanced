@@ -13,7 +13,7 @@ public class PluginConfiguration : BasePluginConfiguration
     // Gets or sets a value indicating whether the Studio Hubs row is enabled on the home screen.
     public bool IsEnabled { get; set; } = true;
     // Gets or sets the visual card theme
-    public string CardDesign { get; set; } = "disney-plus";
+    public string CardDesign { get; set; } = "premiere";
     // Gets or sets the card size preset
     public string CardSize { get; set; } = "standard";
     // Gets or sets the mobile card size preset ("compact", "standard", "library").

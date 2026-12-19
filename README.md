@@ -2,16 +2,18 @@
 
 **Studio Hubs Enhanced** is a plugin for Jellyfin that brings studio collection hubs to your Home screen on Jellyfin Web. Hovering over a tile plays an intro trailer inside the card, while clicking opens either an instant in-app catalog modal or Jellyfin's studio library view. Configurable from the Jellyfin plugin admin dashboard.
 
-This plugin is a fork and enhancement of the original [StudioHubs by MFerretti27](https://github.com/MFerretti27/StudioHubs), rebuilt with a full Admin Dashboard configuration UI, custom studio uploads, themes, and multi-language support.
+This is a fork of [Studio Hubs Enhanced by CodeDevMLH](https://github.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced) with a new design. It keeps the same plugin ID, so it replaces the original: install one or the other.
 
-![https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-StudioHubs/main/logo.png](https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced/main/logo.png)
+Studio Hubs Enhanced is itself a fork and enhancement of the original [StudioHubs by MFerretti27](https://github.com/MFerretti27/StudioHubs), rebuilt with a full Admin Dashboard configuration UI, custom studio uploads, themes, and multi-language support.
+
+![Logo](logo.png)
 
 
 <p align="center">
   <a href="https://jellyfin.org"><img src="https://img.shields.io/badge/Jellyfin-10.11.x%20%7C%2012.x-00a4dc?logo=jellyfin&logoColor=white" alt="Jellyfin" /></a>
   <a href="https://dotnet.microsoft.com"><img src="https://img.shields.io/badge/.NET-9.0-512bd4?logo=dotnet&logoColor=white" alt=".NET 9.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
-  <a href="https://github.com/CodeDevMLH"><img src="https://img.shields.io/badge/Author-CodeDevMLH-purple.svg" alt="Author" /></a>
+  <a href="https://github.com/CodeDevMLH"><img src="https://img.shields.io/badge/Original%20author-CodeDevMLH-purple.svg" alt="Original author" /></a>
 </p>
 
 ---
@@ -41,41 +43,18 @@ This plugin is a fork and enhancement of the original [StudioHubs by MFerretti27
 ---
 
 ## Overview
-![demo](https://github.com/user-attachments/assets/fb68a9b5-ddde-40d7-be8a-a1e3ffe80e76)
 
+![Studio row with an open poster](docs/desktop.jpg)
 
-Expand to get more impressions:
+The studio catalog, opened by a click or Enter:
 
-<details>
-<summary>Desktop Layout</summary>
+![Studio catalog](docs/catalog.jpg)
 
-<img width="1915" height="990" alt="large_desktop" src="https://github.com/user-attachments/assets/0a06821d-4290-4c27-a855-3d1acb0c051b" />
-Studio Hubs row on the Jellyfin Home screen
-
-<br><br><br>
-
-<img width="1917" height="998" alt="modal" src="https://github.com/user-attachments/assets/23b3ef7c-2cbf-443c-9202-5f5e0d1af4d7" />
-In-App Studio Catalog Popup Modal showing Movies and TV Shows
-<br><br><br>
-</details>
-
-<details>
-<summary>Mobile Layout</summary>
-
-| **Mobile View** | **Mobile View** |
+| Home screen on a phone | Catalog on a phone |
 |:---:|:---:|
-| ![Mobile View Small Size](https://github.com/user-attachments/assets/0b25d543-ad88-4e1a-99e3-f6d4479a9b9e) | ![Mobile View Large Size](https://github.com/user-attachments/assets/6595f6e9-6f23-4dbc-a900-abd8fbe57b0a) |
-| ![Mobile Modal](https://github.com/user-attachments/assets/716db9a0-4be2-4b18-a8be-167f6641a521) | ![]() |
+| <img src="docs/mobile.jpg" width="300" alt="Studio row on a phone"> | <img src="docs/mobile-catalog.jpg" width="300" alt="Catalog on a phone"> |
 
-</details>
-
-<details>
-<summary>Themes</summary>
-
-**Themes Preview**
-![Themes Preview](https://github.com/user-attachments/assets/c2da013e-1ced-439d-9af5-f3d2647c0acb)
-
-</details>
+The screenshots come from the test page in `test/`, with invented films.
 
 ## Features
 
@@ -84,13 +63,17 @@ In-App Studio Catalog Popup Modal showing Movies and TV Shows
 *   **Custom Studio Management & Uploads**:
     *   Add custom studios, edit or delete existing ones and reorder via drag-and-drop.
     *   Drag-and-drop upload for custom logos (`.png`, `.webp`, `.svg`, `.jpg`, `.jpeg`) and intro trailers (`.mp4`, `.webm`, `.m4v`, `.mov`).
-*   **6 Tile Themes & 4 Card Sizes**:
+*   **Premiere, the default design**: Each studio is a tall illustrated poster. Point at it and it opens sideways into a 16:9 screen, plays the studio intro and names the newest titles you own. The 18 built-in studios have their own picture, studios you add use a backdrop from your library.
+*   **Mouse, touch, keyboard and remote**: Arrow keys, Home and End move along the row, Enter opens a studio, Escape or the back key closes it.
+*   **Nothing runs during a film**: No video, timer or page observer of this plugin is active while something plays.
+*   **Reduced motion**: With this system setting on, nothing slides and no intro plays.
+*   **6 more themes & 4 card sizes**:
     *   Themes: *Cinematic Classic*, *Cinematic Borderless*, *Compact Pill*, *Cyberpunk Neon*, *Jellyfin Dark*, and *Jellyfin Light*.
     *   Sizes: *Compact*, *Standard*, *Large*, and *Library / Continue Watching Native*.
 *   **Hover Video Controls**: Toggle hover video playback on/off, mute trailer audio, and configure preload limits.
 *   **3 Click Actions**: Choose between an **In-App Popup Modal**, **Jellyfin Studio Details Page**, or **Jellyfin List View**.
 *   **Placement & Section Title Controls**: Place the row anywhere on the Home screen, and customize or hide the section heading.
-*   **Square Logo Scaling**: Automatically detects square or compact logos and scales them to match widescreen logos.
+*   **Even logos**: Every logo gets about the same area, so wide wordmarks and round badges look equally large.
 
 ### Core Features
 *   **18 Built-in Studio Hubs**: Preloaded with logos and intro trailers for major studios and streaming platforms.
@@ -107,7 +90,7 @@ This plugin is based on Jellyfin Version `10.11.x` / `12.x`.
 3.  Click the **+** button to add a new repository.
 4.  Enter a name for the repo and paste the following URL:
     ```text
-    https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-manifest/refs/heads/main/manifest.json
+    https://raw.githubusercontent.com/LudoMinecraft/jellyfin-plugin-studio-hubs-enhanced/main/manifest.json
     ```
 5.  Click **Save**.
 6.  Go to the **Catalog** tab.
@@ -146,7 +129,8 @@ Configure the plugin via **Dashboard** > **Plugins** > **Studio Hubs Enhanced**.
 *   **Click Action**: Choose between *In-App Popup Modal*, *Jellyfin Studio Details Page*, or *Jellyfin List View*.
 
 ### Card Designs & Themes
-*   Select from **6 tile themes** (*Cinematic Classic*, *Cinematic Borderless*, *Compact Pill*, *Cyberpunk Neon*, *Jellyfin Dark*, *Jellyfin Light*) and **4 card sizes** (*Compact*, *Standard*, *Large*, *Library Native*) and **3 card sizes** for mobile.
+*   Select from **7 themes** (*Premiere*, *Cinematic Classic*, *Cinematic Borderless*, *Compact Pill*, *Cyberpunk Neon*, *Jellyfin Dark*, *Jellyfin Light*) and **4 card sizes** (*Compact*, *Standard*, *Large*, *Library Native*) and **3 card sizes** for mobile.
+*   Coming from version 1? The old default theme becomes *Premiere*. Its look is still there as *Cinematic Classic*.
 
 ### Studio Management
 *   Enable/disable individual studios, drag and drop to reorder, delete entries, or **add custom studios**.
@@ -163,6 +147,8 @@ If you want to build the plugin yourself:
     dotnet build Jellyfin.Plugin.StudioHubsEnhanced/Jellyfin.Plugin.StudioHubsEnhanced.csproj --configuration Release --output bin/Publish
     ```
 4.  The compiled DLL and resources will be in `bin/Publish`.
+
+To work on the design without a Jellyfin server, run `node test/server.mjs` and open `http://localhost:8096/`. Add `?check` to run the automatic checks, `&tv` to imitate the TV layout, or any setting, such as `?CardDesign=neon-glow`.
 
 ## Troubleshooting
 
@@ -236,7 +222,7 @@ To cleanly uninstall the plugin and ensure all injected scripts (Direct Injectio
 
 ## Credits
 
-This project is based on [StudioHubs by MFerretti27](https://github.com/MFerretti27/StudioHubs). Thanks for the work and default media assets!
+This project is based on [Studio Hubs Enhanced by CodeDevMLH](https://github.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced), itself based on [StudioHubs by MFerretti27](https://github.com/MFerretti27/StudioHubs). Thanks for the work and default media assets!
 
 Also, special thanks to IAmParadox27 for the [File Transformation plugin](https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) which this plugin can optionally use for improved Docker compatibility.
 

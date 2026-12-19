@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio Hubs test page</title>
+  <link rel="stylesheet" href="/StudioHubsEnhanced/Resources/StudioHubsEnhanced.css">
+  <style>
+    body { margin: 0; background: #101010; color: #fff; font-family: "Noto Sans", "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    .skinHeader { display: flex; gap: 2em; padding: 1em 3.3%; font-weight: 600; }
+    .skinHeader span { opacity: .6; }
+    .padded-left { padding-left: 3.3%; }
+    .homeSectionsContainer > div { position: relative; }
+    .verticalSection { margin: 1.2em 0; }
+    .verticalSection .sectionTitle { margin: 0 0 .4em; font-size: 1.4em; font-weight: 500; }
+    [is="emby-scroller"]:not(.studio-hubs-native-scroller) { padding: 0 3.3%; }
+    .verticalSection .scrollSlider { display: flex; gap: 12px; }
+    .card { flex: none; width: 300px; text-decoration: none; font-size: .9em; }
+    .latest-card { width: 170px; }
+    .cardScalable { aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; }
+    .latest-card .cardScalable { aspect-ratio: 2 / 3; }
+    .cardScalable img { width: 100%; height: 100%; object-fit: cover; }
+    .cardText { padding: .5em 0; }
+    .emby-scrollbuttons { position: absolute; top: 0; right: 3.3%; z-index: 2; }
+    .emby-scrollbuttons-button { background: none; border: 0; color: #fff; font-size: 1.6em; padding: 0 .4em; cursor: pointer; }
+    .hide { display: none; }
+    #log { position: fixed; inset: auto 0 0; margin: 0; padding: 1em; background: #000; font: 13px/1.5 monospace; white-space: pre-wrap; z-index: 100000; }
+    @media (max-width: 767px) { .card { width: 220px; } .latest-card { width: 110px; } .emby-scrollbuttons { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="skinHeader">Accueil <span>Favoris</span></div>
+  <div id="indexPage"><div class="homeSectionsContainer"></div></div>
+  <script>
+    // ?reduced pretends that the system asks for reduced motion (script side only, CSS cannot be faked)
+    if (location.search.includes("reduced")) window.matchMedia = () => ({ matches: true });
+    // Count everything that could cost a frame of a film
+    const count = { frames: 0, timers: 0, observers: 0 };
+    const real = {};
+    const wrap = (name, key) => { real[name] = window[name].bind(window); window[name] = (f, ...a) => real[name]((...b) => { count[key]++; return f(...b); }, ...a); };
+    wrap("requestAnimationFrame", "frames"); wrap("setTimeout", "timers"); wrap("setInterval", "timers");
+    const RealObserver = MutationObserver;
+    window.MutationObserver = class extends RealObserver { constructor(f) { super((...a) => { count.observers++; f(...a); }); } };
+  </script>
+  <script src="fake-jellyfin.js"></script>
+  <script>renderHome();</script>
+  <script src="/StudioHubsEnhanced/Resources/StudioHubsEnhanced.js" defer></script>
+  <script>if (params.has("check")) document.write('<script src="checks.js" defer><\/script>');</script>
+</body>
+</html>
