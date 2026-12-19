@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<!-- Loads the real configuration page with a stand-in for the Jellyfin dashboard. -->
+<html lang="en">
+<head><meta charset="UTF-8"><title>Configuration test page</title></head>
+<body style="background:#101010;color:#fff;font-family:sans-serif">
+  <script src="fake-jellyfin.js"></script>
+  <script>
+    window.Dashboard = { showLoadingMsg() {}, hideLoadingMsg() {}, alert: console.error, processPluginConfigurationUpdateResult: () => console.log("saved") };
+    realFetch("/configPage.html").then((r) => r.text()).then((html) => {
+      document.body.append(document.createRange().createContextualFragment(new DOMParser().parseFromString(html, "text/html").body.innerHTML));
+      document.querySelector("#StudioHubsEnhancedConfigurationPage").dispatchEvent(new Event("pageshow"));
+    });
+  </script>
+</body>
+</html>

@@ -115,6 +115,12 @@ public class StudioHubsEnhancedController : ControllerBase
             return NotFound($"Resource not found: {cleanPath}");
         }
 
+        // Pictures and videos never change within a version. Scripts and styles stay uncached, so an update shows at once.
+        if (!cleanPath.EndsWith(".js", StringComparison.OrdinalIgnoreCase) && !cleanPath.EndsWith(".css", StringComparison.OrdinalIgnoreCase))
+        {
+            Response.Headers["Cache-Control"] = "public, max-age=86400";
+        }
+
         var contentType = GetContentType(cleanPath);
         return File(stream, contentType, enableRangeProcessing: true);
     }

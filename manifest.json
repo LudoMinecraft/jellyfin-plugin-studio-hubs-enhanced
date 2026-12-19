@@ -2,12 +2,20 @@
   {
     "guid": "0a9e88af-7bbf-4bcb-bcd1-b943d5c6564c",
     "name": "Studio Hubs Enhanced",
-    "description": "▶ Studio Hubs brings studios to your home screen. ★ Web UI control: Full studio management with drag-and-drop reordering, custom studio creation, and logo/video uploads. ★ Hover Previews: Video intro trailers on card hover ★ Card Designs: 6 themes with customizable sizes. ★ Navigation: Browse via in-app catalog popup modal, native studio library tabs, or list view. ★ Flexible Placement: Language-agnostic home screen placement anywhere you choose with optional title heading toggle. ⚠ Note: Requires the 'file-transformation' plugin if write permissions to the web folder are restricted.",
+    "description": "▶ Studio Hubs brings studios to your home screen. ★ Web UI control: Full studio management with drag-and-drop reordering, custom studio creation, and logo/video uploads. ★ Hover Previews: Video intro trailers on card hover ★ Card Designs: Premiere, illustrated posters that open into a wide screen, plus 6 more themes with customizable sizes. ★ Navigation: Browse via in-app catalog popup modal, native studio library tabs, or list view. ★ Flexible Placement: Language-agnostic home screen placement anywhere you choose with optional title heading toggle. ⚠ Note: Requires the 'file-transformation' plugin if write permissions to the web folder are restricted.",
     "overview": "Interactive Studio Hubs for your home screen with video hover trailers, custom studios, and customizable card designs.",
-    "owner": "CodeDevMLH",
+    "owner": "LudoMinecraft",
     "category": "General",
-    "imageUrl": "https://raw.githubusercontent.com/CodeDevMLH/jellyfin-plugin-studio-hubs-enhanced/main/logo.png",
+    "imageUrl": "https://raw.githubusercontent.com/LudoMinecraft/jellyfin-plugin-studio-hubs-enhanced/main/logo.png",
     "versions": [
+      {
+        "version": "2.0.0.0",
+        "changelog": "- feat: New default design Premiere, illustrated posters that open into a wide screen\n- feat: Redesigned studio catalog with a large picture and the studio intro\n- feat: Full keyboard and remote control, reduced motion support, catalog in 17 languages\n- perf: Nothing runs while a video plays, studios load only when they are near the screen\n- feat: Studio intros in 1080p, studio pictures in up to 1440p, library artwork sized for the screen\n- fix: Preload count 0 is respected",
+        "targetAbi": "10.11.0.0",
+        "sourceUrl": "",
+        "checksum": "",
+        "timestamp": ""
+      },
       {
         "version": "1.0.1.0",
         "changelog": "- fix: Correct GitHub repository URL on the configuration page Help button",
